@@ -1,0 +1,40 @@
+class Solution {
+    public int aggressiveCows(int[] arr, int k) {
+        int n = arr.length;
+
+        Arrays.sort(arr);
+
+        int low = 1;
+        int high = arr[n-1] - arr[0];
+        int res = -1;
+
+        while(low <= high){
+            int mid = low + high/2;
+
+            if(fun(arr, n, k, mid)){
+                res = mid;
+                low = mid + 1;
+            }
+            else{
+                high = mid - 1;
+            }
+        }
+        return res;
+    }
+
+    private boolean fun(int[] arr, int n, int k, int guess){
+        int cow = 1;
+        int pos = arr[0];
+
+        for(int i = 1; i < n; i++){
+            int dist = arr[i] - pos;
+
+            if(dist >= guess){
+                cow++;
+                pos = arr[i];
+            }
+        }
+
+        return cow >= k;
+    }
+}
