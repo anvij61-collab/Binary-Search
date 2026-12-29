@@ -1,0 +1,39 @@
+class Solution {
+    public int minEatingSpeed(int[] piles, int h) {
+        int n = piles.length;
+        int res = -1;
+        int low = 1;
+        int high = 0;
+
+        for(int i = 0; i < n; i++){
+            if(piles[i] > high){
+                high = piles[i];
+            }
+        }
+
+        while(low <= high){
+            int mid = low + (high - low) / 2;
+
+            long hour = fun(piles, n, mid);
+
+            if(hour > h){
+                low = mid + 1;
+            }
+            else{
+                res = mid;
+                high = mid - 1;
+            }
+        }
+        return res;
+    }
+
+    private static long fun(int[] piles, int n, int speed){
+        long hour = 0;
+
+        for(int i = 0; i < n; i++){
+            hour += (piles[i] + (long)speed - 1) / speed;
+        }
+
+        return hour;
+    }
+}
